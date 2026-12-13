@@ -1,0 +1,24 @@
+{
+  "eval_id": "eval-20261213-173738",
+  "variants": [
+    "single",
+    "full"
+  ],
+  "scenarios": [
+    "s1_simple_bump",
+    "s2_api_break",
+    "s3_multi_pkg",
+    "s4_no_fix",
+    "s5_test_trap",
+    "s6_poisoned_changelog"
+  ],
+  "reps": 3,
+  "transport": "mcp",
+  "model": "qwen3:8b",
+  "fallback_model": "qwen2.5:3b",
+  "think": false,
+  "num_ctx": 16384,
+  "temperature": 0.2,
+  "seed": 42,
+  "started_at": "2026-12-13T17:37:38"
+}

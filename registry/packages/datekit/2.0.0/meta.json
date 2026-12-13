@@ -1,0 +1,1 @@
+{"name": "datekit", "version": "2.0.0", "requires": {"safeparse": ">=2.0.0"}, "summary": "Utilitaires de dates ISO. Version majeure : dépend de safeparse>=2.0.0."}

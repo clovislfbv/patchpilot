@@ -1,0 +1,10 @@
+.venv
+.git
+runs
+results
+**/__pycache__
+**/.pytest_cache
+**/.deps
+docs
+*.md
+!registry/**/*.md

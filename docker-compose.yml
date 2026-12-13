@@ -1,0 +1,53 @@
+# Pile complète : serveur d'inférence local Ollama (GPU) + PatchPilot.
+#   docker compose up --build       -> évaluation complète (variantes single et full, 3 répétitions)
+#   docker compose run --rm patchpilot run --scenario s2_api_break --approve ask
+#
+# Le port d'Ollama n'est PAS publié sur l'hôte : seul PatchPilot peut l'atteindre (réseau interne).
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${PP_MODEL:-qwen3:8b} && ollama pull ${PP_FALLBACK_MODEL:-qwen2.5:3b}"]
+    restart: "no"
+
+  patchpilot:
+    build: .
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      PP_MODEL: ${PP_MODEL:-qwen3:8b}
+      PP_FALLBACK_MODEL: ${PP_FALLBACK_MODEL:-qwen2.5:3b}
+      PP_THINK: ${PP_THINK:-false}
+    volumes:
+      - ./results:/app/results
+      - ./runs:/app/runs
+    stdin_open: true
+    tty: true
+    command: ["eval", "--variants", "single,full", "--reps", "3"]
+
+volumes:
+  ollama:

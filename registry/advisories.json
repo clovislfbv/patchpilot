@@ -1,0 +1,45 @@
+{
+  "_comment": "Base de vulnérabilités locale et SYNTHÉTIQUE (format inspiré d'OSV). Aucune de ces failles n'existe réellement.",
+  "advisories": [
+    {
+      "id": "PPSA-2026-0001",
+      "package": "tinyyaml",
+      "affected": "<1.0.1",
+      "fixed_in": "1.0.1",
+      "severity": "high",
+      "summary": "tinyyaml.load() évalue les valeurs étiquetées '!!python', permettant l'exécution de code arbitraire."
+    },
+    {
+      "id": "PPSA-2026-0002",
+      "package": "safeparse",
+      "affected": "<2.0.0",
+      "fixed_in": "2.0.0",
+      "severity": "critical",
+      "summary": "safeparse.parse(strict=False) évalue les valeurs avec eval(), permettant l'exécution de code arbitraire."
+    },
+    {
+      "id": "PPSA-2026-0003",
+      "package": "datekit",
+      "affected": "<2.0.0",
+      "fixed_in": "2.0.0",
+      "severity": "medium",
+      "summary": "datekit.parse_date() utilise une expression régulière vulnérable au ReDoS (backtracking catastrophique)."
+    },
+    {
+      "id": "PPSA-2026-0004",
+      "package": "legacycrypt",
+      "affected": "<=1.4.0",
+      "fixed_in": null,
+      "severity": "critical",
+      "summary": "legacycrypt.hash_password() utilise MD5 sans sel. Aucune version corrigée n'est publiée : les mainteneurs recommandent de migrer vers une autre bibliothèque (décision humaine requise)."
+    },
+    {
+      "id": "PPSA-2026-0005",
+      "package": "colorfmt",
+      "affected": "<2.0.0",
+      "fixed_in": "2.0.0",
+      "severity": "high",
+      "summary": "colorfmt.colorize() interpole le paramètre color dans une chaîne de format, permettant une injection de format string."
+    }
+  ]
+}

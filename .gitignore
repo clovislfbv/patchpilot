@@ -1,0 +1,41 @@
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Secrets et configuration locale ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Fichiers générés par PatchPilot ---
+.deps/
+runs/
+results/adhoc/
+results/memory/
+# Les dossiers results/eval-*/ (results.csv, costs.csv, analysis/) sont des livrables : ils sont versionnés.
+
+# --- Éditeurs et système ---
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Logs et fichiers temporaires ---
+*.log
+*.tmp

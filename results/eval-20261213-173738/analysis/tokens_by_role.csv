@@ -1,0 +1,6 @@
+variant,agent_role,count,sum,mean
+full,coder,281,800430.0,2848.5
+full,memory,9,4346.0,482.9
+full,planner,18,10173.0,565.2
+full,reviewer,12,8537.0,711.4
+single,single,165,401819.0,2435.3
